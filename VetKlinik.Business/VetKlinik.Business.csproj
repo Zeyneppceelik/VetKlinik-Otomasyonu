@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\VetKlinik.DataAccess\VetKlinik.DataAccess.csproj" />
+    <ProjectReference Include="..\VetKlinik.Entities\VetKlinik.Entities.csproj" />
+    <ProjectReference Include="..\VetKlinik.AI\VetKlinik.AI.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
