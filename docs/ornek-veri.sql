@@ -190,3 +190,17 @@ FROM (VALUES
 JOIN hayvan_no h ON h.n = t.n
 JOIN "Asilar" a ON a."Ad" = t.asi
 JOIN vet_no v ON v.sira = t.n % (SELECT count(*) FROM vet_no);
+
+-- Muayene notu ve kayıt özeti (rapor ekranları boş kalmasın diye).
+UPDATE "Muayeneler" x
+SET "Notlar" = CASE
+        WHEN x."Teshis" IN ('Sağlıklı', 'İyileşme tamamlandı') THEN 'Rutin takip önerildi.'
+        WHEN EXISTS (SELECT 1 FROM "ReceteKalemleri" r WHERE r."MuayeneId" = x."MuayeneId")
+            THEN 'İlaç kullanımı sahibine anlatıldı, şikayet sürerse kontrole gelinecek.'
+        ELSE 'Evde takip önerildi, gerekirse kontrole gelinecek.'
+    END,
+    "AiOzet" = h."Ad" || ', "' || x."Sikayet" || '" şikayetiyle muayene edildi. Bulgu: ' || x."Bulgular" ||
+               '. Teşhis: ' || x."Teshis" || '.'
+FROM "Hayvanlar" h
+WHERE h."HayvanId" = x."HayvanId" AND x."Notlar" IS NULL
+  AND h."SahipId" IN (SELECT "SahipId" FROM "Sahipler" WHERE "Telefon" LIKE '055500010%');

@@ -40,6 +40,8 @@ Görüntülerdeki kayıtlar uydurma örnek verilerdir.
 
 4. İlk açılışta yönetici hesabını oluşturun. "Örnek kayıtları yükle" seçeneği uygulamayı demo verisiyle doldurur.
 
+5. İsteğe bağlı: daha kalabalık bir demo (20 sahip, 20 hayvan, muayene, randevu, aşı, stok) için `docs/ornek-veri.sql` betiğini çalıştırın. Komutlar dosyanın başındadır.
+
 DevExpress WinForms 25.1 kurulu olmalıdır. Lisans yoksa raporlarda deneme sürümü uyarısı görünür.
 
 ## Yapay zeka ayarı
