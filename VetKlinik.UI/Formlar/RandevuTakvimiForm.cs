@@ -75,7 +75,7 @@ public class RandevuTakvimiForm : BaseForm
     private void TakvimiAyarla()
     {
         _takvim.Start = DateTime.Today;
-        _takvim.ActiveViewType = SchedulerViewType.WorkWeek;
+        _takvim.ActiveViewType = SchedulerViewType.FullWeek;
         _takvim.GoToToday();
         _takvim.OptionsCustomization.AllowAppointmentDelete = UsedAppointmentType.None;
         _takvim.OptionsCustomization.AllowAppointmentCopy = UsedAppointmentType.None;
