@@ -33,10 +33,16 @@ public class KullaniciServisi : ServisBase<Kullanici>
         return kullanici;
     }
 
-    public void SifreDegistir(int kullaniciId, string yeniSifre)
+    /// <param name="yeniSifre">Null ise şifre değişmez.</param>
+    public void BilgileriGuncelle(int kullaniciId, string kullaniciAdi, KullaniciRolu rol, string? yeniSifre)
     {
         Kullanici kullanici = AktifKaydiGetir(kullaniciId);
-        kullanici.SifreHash = SifreyiHashle(yeniSifre);
+        kullanici.KullaniciAdi = kullaniciAdi.Trim();
+        kullanici.Rol = rol;
+
+        if (yeniSifre is not null)
+            kullanici.SifreHash = SifreyiHashle(yeniSifre);
+
         Guncelle(kullanici);
     }
 
