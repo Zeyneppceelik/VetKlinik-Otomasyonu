@@ -28,7 +28,9 @@ public class AsiServisi : ServisBase<Asi>
     protected override string KayitAdi => "Aşı";
 
     public List<AsiKaydi> KayitlariListele() =>
-        _kayitlar.Listele(null, k => k.Hayvan, k => k.Asi, k => k.Veteriner);
+        _kayitlar.Listele(null, k => k.Hayvan!.Sahip, k => k.Asi, k => k.Veteriner);
+
+    public AsiKaydi KayitGetir(int kayitId) => AktifAsiKaydi(kayitId);
 
     public void KayitEkle(AsiKaydi kayit)
     {

@@ -31,7 +31,7 @@ public class MuayeneServisi : ServisBase<Muayene>
 
     protected override Expression<Func<Muayene, object?>>[] Iliskiler => new Expression<Func<Muayene, object?>>[]
     {
-        m => m.Hayvan, m => m.Veteriner, m => m.Odemeler
+        m => m.Hayvan!.Sahip, m => m.Veteriner, m => m.Odemeler
     };
 
     /// <summary>Muayeneyi reçetesi ve ödemeleriyle birlikte getirir.</summary>

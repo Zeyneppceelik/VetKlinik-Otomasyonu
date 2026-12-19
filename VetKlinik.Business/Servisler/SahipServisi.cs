@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using VetKlinik.Business.Dogrulama;
 using VetKlinik.Business.Exceptions;
 using VetKlinik.DataAccess.Repositories;
@@ -16,6 +17,11 @@ public class SahipServisi : ServisBase<Sahip>
     }
 
     protected override string KayitAdi => "Sahip";
+
+    protected override Expression<Func<Sahip, object?>>[] Iliskiler => new Expression<Func<Sahip, object?>>[]
+    {
+        s => s.Hayvanlar.Where(h => h.AktifMi)
+    };
 
     protected override void KayitKurallari(Sahip sahip)
     {

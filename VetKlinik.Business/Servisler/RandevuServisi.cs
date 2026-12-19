@@ -24,7 +24,7 @@ public class RandevuServisi : ServisBase<Randevu>
 
     protected override Expression<Func<Randevu, object?>>[] Iliskiler => new Expression<Func<Randevu, object?>>[]
     {
-        r => r.Hayvan, r => r.Veteriner
+        r => r.Hayvan!.Sahip, r => r.Veteriner
     };
 
     public List<Randevu> TarihAraligindaListele(DateTime baslangic, DateTime bitis) =>
