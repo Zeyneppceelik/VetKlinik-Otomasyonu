@@ -2,7 +2,23 @@
 
 Küçük ve orta ölçekli veteriner klinikleri için masaüstü uygulaması. Nesne Tabanlı Programlama dönem projesidir.
 
-> Geliştirme sürüyor: veritabanı ve iş kuralları hazır; arayüz, yapay zeka ve raporlar üzerinde çalışılıyor.
+## Özellikler
+
+- Sahip, hayvan, veteriner, ilaç ve aşı kayıtları (ekle, listele, güncelle, sil) ve Excel'e aktarma
+- Sürükle-bırak destekli randevu takvimi ve çakışma kontrolü
+- Muayene, reçete (stoktan otomatik düşüm) ve ödeme takibi
+- Geciken ve yaklaşan aşı uyarıları, kritik stok uyarısı
+- Muayene raporu/fatura ve aylık rapor (PDF)
+- Yapay zeka: muayene özeti, doğal dille arama, hayvan geçmişine dayalı soru-cevap
+- Kullanıcı girişi ve roller (Admin, Veteriner, Sekreter)
+
+## Ekran görüntüleri
+
+Görüntülerdeki kayıtlar uydurma örnek verilerdir.
+
+![Gösterge paneli](docs/gosterge-paneli.png)
+![Randevu takvimi](docs/randevu-takvimi.png)
+![Hayvanlar](docs/hayvanlar.png)
 
 ## Teknolojiler
 
@@ -20,11 +36,45 @@ Küçük ve orta ölçekli veteriner klinikleri için masaüstü uygulaması. Ne
 
 2. `VetKlinik.UI/appsettings.example.json` dosyasını aynı klasöre `appsettings.json` adıyla kopyalayın ve şifrenizi yazın. Bu dosya repoya yüklenmez.
 
-3. Visual Studio'da başlangıç projesi `VetKlinik.UI` iken Package Manager Console'u açın, varsayılan projeyi `VetKlinik.DataAccess` seçin ve tabloları oluşturun:
+3. Visual Studio'da `VetKlinik.sln` dosyasını açın, başlangıç projesini `VetKlinik.UI` yapıp çalıştırın. Tablolar ilk açılışta otomatik oluşturulur. İsterseniz Package Manager Console'da (varsayılan proje `VetKlinik.DataAccess`) `Update-Database` komutunu da kullanabilirsiniz.
 
-   ```
-   Update-Database
-   ```
+4. İlk açılışta yönetici hesabını oluşturun. "Örnek kayıtları yükle" seçeneği uygulamayı demo verisiyle doldurur.
+
+DevExpress WinForms 25.1 kurulu olmalıdır. Lisans yoksa raporlarda deneme sürümü uyarısı görünür.
+
+## Yapay zeka ayarı
+
+`appsettings.json` içindeki `AiAyarlari` bölümü:
+
+- **Gemini:** [Google AI Studio](https://aistudio.google.com/)'dan aldığınız anahtarı `Gemini:ApiAnahtari` alanına yazın.
+- **Ollama:** `Saglayici` değerini `Ollama` yapın; modeli önceden indirin (`ollama pull llama3.1`).
+
+Üretilen metinler taslaktır; veteriner onaylamadan kaydedilmez. Akıllı aramada model SQL üretmez, yalnızca sınırlı alanlı bir filtre döndürür. Muayene ve hayvan geçmişi bilgileri seçilen sağlayıcıya gönderilir.
+
+## Veritabanı şeması
+
+```mermaid
+erDiagram
+    Sahipler ||--o{ Hayvanlar : sahiptir
+    Hayvanlar ||--o{ Randevular : alir
+    Veterinerler ||--o{ Randevular : bakar
+    Hayvanlar ||--o{ Muayeneler : gecirir
+    Veterinerler ||--o{ Muayeneler : yapar
+    Randevular |o--o| Muayeneler : donusur
+    Muayeneler ||--o{ ReceteKalemleri : icerir
+    Ilaclar ||--o{ ReceteKalemleri : yazilir
+    Muayeneler ||--o{ Odemeler : odenir
+    Hayvanlar ||--o{ AsiKayitlari : olur
+    Asilar ||--o{ AsiKayitlari : uygulanir
+    Veterinerler ||--o{ AsiKayitlari : uygular
+    Kullanicilar {
+        int KullaniciId
+        string KullaniciAdi
+        string Rol
+    }
+```
+
+Hayvan türleri (`Kedi`, `Kopek`, `Kus`, `DigerHayvan`) tek tabloda (TPH) tutulur.
 
 ## Katmanlar
 
