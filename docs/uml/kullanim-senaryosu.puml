@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+actor "Yönetici" as A
+actor "Veteriner" as V
+actor "Sekreter" as S
+actor "Yapay Zeka Servisi" as AI
+rectangle VetKlinik {
+  usecase "Giriş yapma" as G
+  usecase "Sahip ve hayvan kaydı" as K
+  usecase "Randevu verme" as R
+  usecase "Muayene ve reçete yazma" as M
+  usecase "Ödeme alma" as O
+  usecase "Aşı takibi" as As
+  usecase "İlaç stok takibi" as I
+  usecase "Rapor alma (PDF)" as P
+  usecase "Muayeneyi özetleme" as Oz
+  usecase "Doğal dille arama" as D
+  usecase "Veteriner ve kullanıcı yönetimi" as Y
+}
+A --|> V
+A --> Y
+V --> G
+V --> M
+V --> As
+V --> I
+S --> G
+S --> K
+S --> R
+S --> O
+S --> P
+V --> D
+M <.. Oz : <<extend>>
+Oz --> AI
+D --> AI
+@enduml

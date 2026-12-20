@@ -1,0 +1,14 @@
+@startgantt
+printscale daily zoom 4
+Project starts 2026-12-18
+[Katmanlı yapı ve varlık sınıfları] lasts 1 day
+[Veritabanı ve migration] lasts 1 day
+[Repository, servisler, doğrulama] lasts 1 day
+[Yapay zeka katmanı] starts 2026-12-19 and lasts 1 day
+[DevExpress ekranları] starts 2026-12-19 and lasts 1 day
+[Raporlar ve gösterge paneli] starts 2026-12-19 and lasts 1 day
+[Örnek veri] starts 2026-12-19 and lasts 1 day
+[Hata düzeltme] starts 2026-12-20 and lasts 1 day
+[Kurulum dosyası] starts 2026-12-20 and lasts 1 day
+[Dokümantasyon] starts 2026-12-19 and lasts 2 days
+@endgantt

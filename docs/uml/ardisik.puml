@@ -1,0 +1,20 @@
+@startuml
+actor Veteriner
+participant MuayeneForm
+participant AiAsistanServisi as AIS
+participant IAiService as AI
+participant MuayeneServisi as MS
+database PostgreSQL as DB
+Veteriner -> MuayeneForm : "AI ile Özetle"
+MuayeneForm -> AIS : MuayeneTaslagiAsync()
+AIS -> AI : OzetleAsync() / SahipBilgilendirmesiUretAsync()
+AI --> AIS : taslak metinler
+AIS --> MuayeneForm : özet ve bilgilendirme
+MuayeneForm --> Veteriner : taslağı göster
+Veteriner -> MuayeneForm : onayla ve Kaydet
+MuayeneForm -> MS : Ekle(muayene)
+MS -> MS : doğrulama ve stok kontrolü
+MS -> DB : muayene, reçete, stok
+DB --> MS : tamam
+MS --> MuayeneForm : kaydedildi
+@enduml

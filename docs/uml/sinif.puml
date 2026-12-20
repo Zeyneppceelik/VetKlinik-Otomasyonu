@@ -1,0 +1,60 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam classAttributeIconSize 0
+hide empty members
+abstract class BaseEntity {
+  +Id : int
+  +OlusturmaTarihi : DateTime
+  +AktifMi : bool
+  +PasifYap()
+}
+abstract class Kisi {
+  +Ad
+  +Soyad
+  +Telefon
+  +AdSoyad
+}
+abstract class Hayvan {
+  +Ad
+  +Irk
+  +Kilo
+  +Yas
+  +{abstract} TurAdi
+  +{abstract} VarsayilanAsiListesi()
+  +BakimHatirlatmasi()
+}
+BaseEntity <|-- Kisi
+BaseEntity <|-- Hayvan
+Kisi <|-- Sahip
+Kisi <|-- Veteriner
+Hayvan <|-- Kedi
+Hayvan <|-- Kopek
+Hayvan <|-- Kus
+Hayvan <|-- DigerHayvan
+BaseEntity <|-- Randevu
+BaseEntity <|-- Muayene
+BaseEntity <|-- Ilac
+BaseEntity <|-- ReceteKalemi
+BaseEntity <|-- Asi
+BaseEntity <|-- AsiKaydi
+BaseEntity <|-- Odeme
+BaseEntity <|-- Kullanici
+Sahip "1" o-- "*" Hayvan
+Muayene "1" *-- "*" ReceteKalemi
+Muayene "1" o-- "*" Odeme
+interface "IRepository<T>" as IR
+class "Repository<T>" as R
+IR <|.. R
+interface "IServis<T>" as IS
+abstract class "ServisBase<T>" as SB
+IS <|.. SB
+SB <|-- MuayeneServisi
+SB <|-- HayvanServisi
+SB --> IR
+interface IAiService
+abstract class AiServisBase
+IAiService <|.. AiServisBase
+AiServisBase <|-- GeminiAiService
+AiServisBase <|-- OllamaAiService
+@enduml

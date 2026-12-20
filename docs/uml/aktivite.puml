@@ -1,0 +1,23 @@
+@startuml
+start
+:Sahip ve hayvan kaydını bul veya oluştur;
+:Randevu saati seç;
+while (Veteriner o saatte dolu mu?) is (evet)
+  :Çakışma uyarısı, başka saat seç;
+endwhile (hayır)
+:Randevuyu kaydet;
+if (Hasta geldi mi?) then (evet)
+  :Muayene bilgilerini ve reçeteyi gir;
+  if (Stok yeterli mi?) then (evet)
+    :Muayeneyi kaydet, stoktan düş;
+  else (hayır)
+    :Yetersiz stok uyarısı;
+    stop
+  endif
+  :Ödeme al;
+  :Muayene raporu (PDF) ver;
+else (hayır)
+  :Durumu "Gelmedi" yap;
+endif
+stop
+@enduml

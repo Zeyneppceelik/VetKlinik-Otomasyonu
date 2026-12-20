@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+object ":Sekreter" as U
+object ":RandevuForm" as F
+object ":RandevuServisi" as S
+object ":RandevuValidator" as V
+object ":RandevuRepository" as R
+object "PostgreSQL" as D
+U --> F : 1: bilgileri girer
+F --> S : 2: Ekle(randevu)
+S --> V : 3: Dogrula(randevu)
+S --> R : 4: çakışma sorgusu
+R --> D : 5: SELECT
+S --> R : 6: Ekle(randevu)
+R --> D : 7: INSERT
+S --> F : 8: sonuç veya hata
+@enduml

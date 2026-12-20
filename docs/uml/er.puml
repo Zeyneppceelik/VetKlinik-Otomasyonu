@@ -1,0 +1,84 @@
+@startuml
+!pragma layout smetana
+hide circle
+skinparam linetype ortho
+entity Sahipler {
+  *SahipId PK
+  Ad, Soyad
+  Telefon, Eposta
+  Adres, KayitTarihi
+}
+entity Hayvanlar {
+  *HayvanId PK
+  SahipId FK
+  Ad, HayvanTuru, Irk
+  Cinsiyet, DogumTarihi
+  Kilo, CipNo
+}
+entity Veterinerler {
+  *VeterinerId PK
+  Ad, Soyad
+  Uzmanlik, Telefon
+}
+entity Randevular {
+  *RandevuId PK
+  HayvanId FK
+  VeterinerId FK
+  BaslangicZamani, BitisZamani
+  Sebep, Durum
+}
+entity Muayeneler {
+  *MuayeneId PK
+  RandevuId FK
+  HayvanId FK
+  VeterinerId FK
+  Tarih, Sikayet, Bulgular
+  Teshis, Notlar, AiOzet, Ucret
+}
+entity Ilaclar {
+  *IlacId PK
+  Ad, Birim
+  StokMiktari, KritikStok
+  BirimFiyat
+}
+entity ReceteKalemleri {
+  *ReceteKalemId PK
+  MuayeneId FK
+  IlacId FK
+  Miktar, Doz, KullanimSuresi
+}
+entity Asilar {
+  *AsiId PK
+  Ad, HedefTur
+  TekrarAraligiGun
+}
+entity AsiKayitlari {
+  *AsiKayitId PK
+  HayvanId FK
+  AsiId FK
+  VeterinerId FK
+  UygulamaTarihi, SonrakiTarih
+}
+entity Odemeler {
+  *OdemeId PK
+  MuayeneId FK
+  Tutar, OdemeTipi, Tarih
+}
+entity Kullanicilar {
+  *KullaniciId PK
+  KullaniciAdi
+  SifreHash, Rol
+}
+Sahipler ||--o{ Hayvanlar
+Hayvanlar ||--o{ Randevular
+Veterinerler ||--o{ Randevular
+Hayvanlar ||--o{ Muayeneler
+Veterinerler ||--o{ Muayeneler
+Randevular |o--o| Muayeneler
+Muayeneler ||--o{ ReceteKalemleri
+Ilaclar ||--o{ ReceteKalemleri
+Muayeneler ||--o{ Odemeler
+Hayvanlar ||--o{ AsiKayitlari
+Asilar ||--o{ AsiKayitlari
+Veterinerler ||--o{ AsiKayitlari
+@enduml
