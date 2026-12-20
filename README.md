@@ -16,9 +16,49 @@ Küçük ve orta ölçekli veteriner klinikleri için masaüstü uygulaması. Ne
 
 Görüntülerdeki kayıtlar uydurma örnek verilerdir.
 
+### Gösterge paneli
+
 ![Gösterge paneli](docs/gosterge-paneli.png)
+
+### Randevu takvimi
+
 ![Randevu takvimi](docs/randevu-takvimi.png)
+
+### Hayvan sahipleri
+
+![Hayvan sahipleri](docs/sahipler.png)
+
+### Hayvanlar
+
 ![Hayvanlar](docs/hayvanlar.png)
+
+### Muayeneler
+
+![Muayeneler](docs/muayeneler.png)
+
+### Muayene ve reçete
+
+![Muayene ve reçete](docs/form-muayene.png)
+
+### Aşı takibi
+
+![Aşı takibi](docs/asi-takibi.png)
+
+### İlaç stok
+
+![İlaç stok](docs/ilac-stok.png)
+
+### Aylık rapor
+
+![Aylık rapor](docs/raporlar.png)
+
+### Akıllı arama
+
+![Akıllı arama](docs/ai-akilli-arama.png)
+
+### Yapay zeka taslağı
+
+![Yapay zeka taslağı](docs/form-ai-taslak.png)
 
 ## Teknolojiler
 
@@ -49,7 +89,8 @@ DevExpress WinForms 25.1 kurulu olmalıdır. Lisans yoksa raporlarda deneme sür
 `appsettings.json` içindeki `AiAyarlari` bölümü:
 
 - **Gemini:** [Google AI Studio](https://aistudio.google.com/)'dan aldığınız anahtarı `Gemini:ApiAnahtari` alanına yazın.
-- **Ollama:** `Saglayici` değerini `Ollama` yapın; modeli önceden indirin (`ollama pull llama3.1`).
+- **Model:** Varsayılan Gemini modeli yavaş cevap verirse `Gemini:Model` alanına `gemini-flash-lite-latest` yazın.
+- **Ollama (isteğe bağlı, internetsiz):** [ollama.com](https://ollama.com/download) adresinden kurun, `ollama pull llama3.1` ile modeli indirin, `Saglayici` değerini `Ollama` yapın ve uygulamayı yeniden başlatın.
 
 Üretilen metinler taslaktır; veteriner onaylamadan kaydedilmez. Akıllı aramada model SQL üretmez, yalnızca sınırlı alanlı bir filtre döndürür. Muayene ve hayvan geçmişi bilgileri seçilen sağlayıcıya gönderilir.
 
