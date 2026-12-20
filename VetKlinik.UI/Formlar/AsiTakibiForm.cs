@@ -69,7 +69,7 @@ public class AsiTakibiForm : BaseForm
     {
         view.Kolon("Asi.Ad", "Aşı", 130);
         view.Kolon("Hayvan.Ad", "Hayvan");
-        view.Kolon("Hayvan.TurAdi", "Tür", 70);
+        view.Kolon(nameof(AsiKaydi.HayvanTurAdi), "Tür", 70);
         view.Kolon("Hayvan.Sahip.AdSoyad", "Sahibi", 130);
         view.Kolon("Veteriner.AdSoyad", "Veteriner", 130);
     }

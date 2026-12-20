@@ -6,6 +6,9 @@ public class AsiKaydi : BaseEntity
     public int HayvanId { get; set; }
     public Hayvan? Hayvan { get; set; }
 
+    /// <summary>Listede gösterilir. Grid, alt sınıfları karışık bir listede "Hayvan.TurAdi" yolunu okuyamaz.</summary>
+    public string? HayvanTurAdi => Hayvan?.TurAdi;
+
     public int AsiId { get; set; }
     public Asi? Asi { get; set; }
 
