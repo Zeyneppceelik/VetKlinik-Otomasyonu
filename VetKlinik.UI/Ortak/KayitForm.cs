@@ -39,6 +39,16 @@ public abstract class KayitForm : BaseForm
         CancelButton = vazgec;
     }
 
+    /// <summary>Düğme yazıları ekran ölçeği ne olursa olsun sığar.</summary>
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        foreach (SimpleButton buton in KaydetButonu.Parent!.Controls.OfType<SimpleButton>())
+            buton.Size = new Size(
+                Math.Max(buton.Width, buton.CalcBestSize().Width + 16),
+                Math.Max(buton.Height, buton.CalcBestSize().Height));
+    }
+
     /// <summary>Alanları varlığa yazar ve servise gönderir.</summary>
     protected abstract void Kaydet();
 

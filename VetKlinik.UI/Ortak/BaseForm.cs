@@ -11,6 +11,19 @@ public class BaseForm : XtraForm
         StartPosition = FormStartPosition.CenterParent;
     }
 
+    /// <summary>Pencere boyutları %100 ölçeğe göre yazıldı; yüksek ölçekli ekranda büyütülür.</summary>
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        if (IsMdiChild || DeviceDpi <= 96)
+            return;
+
+        Rectangle alan = Screen.FromControl(this).WorkingArea;
+        Size boyut = LogicalToDeviceUnits(ClientSize);
+        ClientSize = new Size(Math.Min(boyut.Width, alan.Width - 40), Math.Min(boyut.Height, alan.Height - 80));
+        Location = new Point(alan.X + (alan.Width - Width) / 2, alan.Y + (alan.Height - Height) / 2);
+    }
+
     /// <summary>Form sekmesi her öne geldiğinde ana form tarafından çağrılır.</summary>
     public virtual void VerileriYukle()
     {

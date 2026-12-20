@@ -116,7 +116,7 @@ public class RandevuTakvimiForm : BaseForm
 
     private RadioGroup GorunumSecimi()
     {
-        var secim = new RadioGroup { Width = 320, Height = 32, Margin = new Padding(16, 0, 0, 0) };
+        var secim = new RadioGroup { Width = LogicalToDeviceUnits(360), Height = 32, Margin = new Padding(16, 0, 0, 0) };
         secim.Properties.Columns = 4;
         secim.Properties.Items.AddRange(new DevExpress.XtraEditors.Controls.RadioGroupItem[]
         {
