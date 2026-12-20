@@ -84,6 +84,14 @@ Görüntülerdeki kayıtlar uydurma örnek verilerdir.
 
 DevExpress WinForms 25.1 kurulu olmalıdır. Lisans yoksa raporlarda deneme sürümü uyarısı görünür.
 
+## Kurulum dosyası (setup) üretme
+
+[Inno Setup](https://jrsoftware.org/isinfo.php) gerekir. Komutlar `installer/VetKlinik.iss` dosyasının başındadır. Kurulum dosyası .NET çalışma zamanını içerir, PostgreSQL'i içermez.
+
+## Diyagramlar
+
+UML, ER ve GANT diyagramlarının PlantUML kaynakları [docs/uml](docs/uml) klasöründedir.
+
 ## Yapay zeka ayarı
 
 `appsettings.json` içindeki `AiAyarlari` bölümü:

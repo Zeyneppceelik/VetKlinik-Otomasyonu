@@ -17,3 +17,6 @@ DevExpress_License.txt
 appsettings.json
 appsettings.*.json
 !appsettings.example.json
+
+yayin/
+installer/Output/
